@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <title>ContacTel</title>
+    <link rel="stylesheet" href="lib/jquery.mobile-1.4.5.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<!-- Page d'accueil -->
+<div id="homePage" data-role="page" data-dom-cache="false">
+    <div data-role="header">
+        <h1>ContacTel</h1>
+        <a href="#addPage" data-icon="plus" data-iconpos="notext" class="ui-btn-right">Ajouter</a>
+    </div>
+    <div role="main" class="ui-content">
+        <ul id="contactList" data-role="listview" data-inset="true" data-filter="true" data-filter-placeholder="Rechercher un contact"></ul>
+    </div>
+    <div data-role="footer" data-position="fixed">
+        <h4>M2GLs &copy; 2026</h4>
+    </div>
+</div>
+
+<!-- Page profil -->
+<div id="profilPage" data-role="page">
+    <div data-role="header">
+        <a href="#homePage" data-rel="back" data-icon="home" data-iconpos="notext">Retour</a>
+        <h1>ContacTel</h1>
+        <a href="#editPage" onclick="prepareEdit()" data-icon="edit" data-iconpos="notext" class="ui-btn-left">Modifier</a>
+        <a href="#" onclick="deleteContact()" data-icon="delete" data-iconpos="notext" class="ui-btn-right">Supprimer</a>
+    </div>
+    <div role="main" class="ui-content">
+        <div data-role="header">
+            <h1>Profil</h1>
+        </div>
+        <ul data-role="listview" data-inset="true">
+            <li>
+                <img src="img/contact.jpg">
+                <h2>Samba Diaw</h2>
+                <p>78 5453 32 35</p>
+            </li>
+            <li>
+                <h2>Téléphone</h2>
+                <p>78 5453 32 35</p>
+            </li>
+            <li>
+                <h2>Email</h2>
+                <p>sambadiaw@gmail.com</p>
+            </li>
+            <li>
+                <h2>Organisation</h2>
+                <p>ESP</p>
+            </li>
+        </ul>
+    </div>
+    <div data-role="footer" data-position="fixed">
+        <h4>M2GLs &copy; 2026</h4>
+    </div>
+</div>
+
+<!-- Page ajout -->
+<div id="addPage" data-role="page">
+    <div data-role="header">
+        <a href="#homePage" data-icon="home" data-iconpos="notext">Retour</a>
+        <h1>ContacTel</h1>
+    </div>
+    <div role="main" class="ui-content">
+        <div data-role="header">
+            <h1>Nouveau contact</h1>
+        </div>
+        <div data-role="fieldcontain">
+            <label for="addName">Nom complet *</label>
+            <input type="text" id="addName" placeholder="Nom complet" />
+        </div>
+        <div data-role="fieldcontain">
+            <label for="addPhone">Téléphone *</label>
+            <input type="tel" id="addPhone" placeholder="Numéro de téléphone" />
+        </div>
+        <div data-role="fieldcontain">
+            <label for="addEmail">Email</label>
+            <input type="email" id="addEmail" placeholder="Adresse email" />
+        </div>
+        <div data-role="fieldcontain">
+            <label for="addOrg">Organisation</label>
+            <input type="text" id="addOrg" placeholder="Organisation" />
+        </div>
+        <a href="#" onclick="addContact()" data-role="button" data-icon="check">Enregistrer</a>
+    </div>
+    <div data-role="footer" data-position="fixed">
+        <h4>M2GLs &copy; 2026</h4>
+    </div>
+</div>
+
+<!-- Page modification -->
+<div id="editPage" data-role="page">
+    <div data-role="header">
+        <a href="#profilPage" data-icon="back" data-iconpos="notext">Retour</a>
+        <h1>Modifier contact</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+        <div data-role="fieldcontain">
+            <label>Nom</label>
+            <input type="text" id="editName">
+        </div>
+
+        <div data-role="fieldcontain">
+            <label>Téléphone</label>
+            <input type="tel" id="editPhone">
+        </div>
+
+        <div data-role="fieldcontain">
+            <label>Email</label>
+            <input type="email" id="editEmail">
+        </div>
+
+        <div data-role="fieldcontain">
+            <label>Organisation</label>
+            <input type="text" id="editOrg">
+        </div>
+
+        <a href="#" onclick="updateContact()" data-role="button" data-icon="check">
+            Enregistrer
+        </a>
+    </div>
+</div>
+
+</body>
+<script src="lib/jquery.min.js"></script>
+<script src="lib/jquery.mobile-1.4.5.min.js"></script>
+<script src="cordova.js"></script>
+
+<script src="js/services/contactService.js"></script>
+
+<script src="js/views/homeView.js"></script>
+<script src="js/views/profileView.js"></script>
+
+<script src="js/controllers/homeController.js"></script>
+<script src="js/controllers/profileController.js"></script>
+<script src="js/controllers/addController.js"></script>
+<script src="js/controllers/editController.js"></script>
+
+<script src="js/app.js"></script>
+</html>
